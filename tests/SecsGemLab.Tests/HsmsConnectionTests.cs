@@ -63,6 +63,27 @@ public class HsmsConnectionTests
         Assert.Equal(1, responder.UnhandledMessageCount);
     }
 
+    [Fact]
+    public async Task Host_ReceivesPrimaryMessage_FromEquipment()
+    {
+        await using var link = await HsmsLink.StartAsync();
+
+        var areYouThere = new SecsMessage(s: 1, f: 1, replyExpected: false)
+        {
+            Name = "AreYouThere",
+            SecsItem = L(),
+        };
+
+        await link.Equipment.SendAsync(areYouThere, link.Token);
+
+        await foreach (var primary in link.Host.GetPrimaryMessageAsync(link.Token).ConfigureAwait(false))
+        {
+            Assert.Equal(1, primary.PrimaryMessage.S);
+            Assert.Equal(1, primary.PrimaryMessage.F);
+            break;
+        }
+    }
+
     private static int GetFreeTcpPort()
     {
         using var listener = new TcpListener(IPAddress.Loopback, 0);
