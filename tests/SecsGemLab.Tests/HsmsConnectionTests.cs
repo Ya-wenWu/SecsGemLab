@@ -84,6 +84,61 @@ public class HsmsConnectionTests
         }
     }
 
+    [Fact]
+    public async Task HostAndEquipment_CanSendPrimaryMessagesConcurrently()
+    {
+        await using var link = await HsmsLink.StartAsync();
+
+        var hostReceiveTask = ReceivePrimaryAsync(link.Host, link.Token);
+        var equipmentReceiveTask = ReceivePrimaryAsync(link.Equipment, link.Token);
+
+        using var hostMessage = new SecsMessage(s: 2, f: 1, replyExpected: false)
+        {
+            Name = "HostPrimary",
+            SecsItem = L(),
+        };
+        using var equipmentMessage = new SecsMessage(s: 1, f: 1, replyExpected: false)
+        {
+            Name = "EquipmentPrimary",
+            SecsItem = L(),
+        };
+
+        await Task.WhenAll(
+            link.Host.SendAsync(hostMessage, link.Token),
+            link.Equipment.SendAsync(equipmentMessage, link.Token));
+
+        var received = await Task.WhenAll(hostReceiveTask, equipmentReceiveTask);
+
+        Assert.Equal((1, 1), received[0]);
+        Assert.Equal((2, 1), received[1]);
+    }
+
+    [Fact]
+    public async Task EquipmentResponder_StopsWhenConnectionIsCancelled()
+    {
+        await using var link = await HsmsLink.StartAsync();
+
+        var responder = new EquipmentResponder(link.Equipment, new EquipmentIdentity("MDLN", "SOFTREV"));
+        var responderTask = responder.RunAsync(link.Token);
+
+        await link.StopAsync();
+
+        await responderTask.WaitAsync(Budget);
+        Assert.Equal(0, responder.UnhandledMessageCount);
+    }
+
+    private static async Task<(int Stream, int Function)> ReceivePrimaryAsync(
+        SecsGem endpoint,
+        CancellationToken cancellationToken)
+    {
+        await foreach (var primary in endpoint.GetPrimaryMessageAsync(cancellationToken).ConfigureAwait(false))
+        {
+            return (primary.PrimaryMessage.S, primary.PrimaryMessage.F);
+        }
+
+        throw new InvalidOperationException("The primary-message stream completed without a message.");
+    }
+
     private static int GetFreeTcpPort()
     {
         using var listener = new TcpListener(IPAddress.Loopback, 0);
