@@ -45,8 +45,15 @@ The UI SHALL show a reconnect banner when the live feed drops, recover automatic
 - WHEN the SignalR connection is lost and later restored
 - THEN the banner SHALL appear then disappear and the view SHALL refresh from a new snapshot
 
-### Requirement: Demo mode
-Without a configured server the UI SHALL run against the demo backend and label every view as simulated.
+### Requirement: Real connection by default
+When a backend is configured the UI SHALL show the real driver, message and E10 data and SHALL display the target address it is connected to.
+
+#### Scenario: Connected
+- WHEN the backend driver is Running against 127.0.0.1:5000
+- THEN the dashboard SHALL show that address and live data from the real connection
+
+### Requirement: Demo mode (secondary)
+Only when no backend is configured (static GitHub Pages) the UI SHALL run against the demo backend and label every view as simulated.
 
 #### Scenario: Pages build
 - WHEN opened on GitHub Pages

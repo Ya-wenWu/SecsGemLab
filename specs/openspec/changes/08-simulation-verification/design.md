@@ -29,10 +29,17 @@ Each scenario writes a record: id, steps, observed trace (SML), assertions, pass
 ## Coverage and gates
 Unit+integration coverage reported in CI (target >= 80% on Core/Hsms, informational first). Scenario suite must be 100% green to merge.
 
-## Manual compatibility check (not in CI)
-Checklist to run the host driver against the vendor's Generic Equipment Simulator on Windows (passive, 127.0.0.1:5000) and compare traces with the tutorial log.
+## Target matrix (same scenarios, different address)
+| Target | Where it runs | Who verifies |
+|---|---|---|
+| Our simulator (real HSMS over loopback TCP) | CI and this sandbox | automatic |
+| Vendor Generic Equipment Simulator (passive, 127.0.0.1:5000) | owner's Windows machine, backend run locally | owner, using the `scenario run --address` command and the verification report |
+| Real equipment | owner's network | owner |
+
+The backend must run on a machine that can reach the target. The verification report records the target address and compares the trace with the tutorial log (S1F13/14, S1F17/18, S2F33/34, S2F35/36, S2F37/38, S6F11/12).
 
 ## Decisions
 - **D1 Scenarios are data** (JSON), reusable by tests, CLI and the UI simulator page.
 - **D2 Assertions on wire messages**, not only on internal state, so protocol regressions are caught.
+- **D4 Target-agnostic scenarios**: a scenario never contains an address; the runner takes `--address host:port`.
 - **D3 CI stays within existing workflow structure** (extra job in `ci.yml`).

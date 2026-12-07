@@ -45,9 +45,14 @@ Each run SHALL produce a machine-readable and a human-readable report listing ea
 - WHEN the `e2e` job finishes
 - THEN `verification-report.json` and a Markdown summary SHALL be attached to the run
 
-### Requirement: Manual compatibility checklist
-The project SHALL document a manual procedure to verify the host driver against the vendor Generic Equipment Simulator.
+### Requirement: Real connection to any target
+The scenarios SHALL run over a real HSMS TCP connection against any target selected only by address, without code or scenario changes.
 
-#### Scenario: Checklist exists
-- WHEN a maintainer prepares a release
-- THEN a checklist with connection settings, expected traces and pass criteria SHALL be available in the repository
+#### Scenario: Vendor simulator
+- GIVEN the vendor Generic Equipment Simulator listening passively on 127.0.0.1:5000
+- WHEN `scenario run SC-01 --address 127.0.0.1:5000` is executed
+- THEN the driver SHALL complete the lifecycle and the report SHALL show the observed S/F sequence and the E10 state
+
+#### Scenario: Report records the target
+- WHEN any scenario finishes
+- THEN the report SHALL contain the target address and whether it was our simulator or an external target
