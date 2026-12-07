@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SecsGemLab.Core\SecsGemLab.Core.csproj" />
+    <ProjectReference Include="..\SecsGemLab.Hsms\SecsGemLab.Hsms.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SecsGemLab.Tests" />
+    <InternalsVisibleTo Include="SecsGemLab.Server" />
+    <InternalsVisibleTo Include="SecsGemLab.IntegrationTests" />
+  </ItemGroup>
+
+</Project>

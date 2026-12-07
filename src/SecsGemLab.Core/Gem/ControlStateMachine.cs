@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>Control states of SEMI E30.</summary>
 internal enum ControlState

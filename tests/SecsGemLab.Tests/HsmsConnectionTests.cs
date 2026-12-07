@@ -4,7 +4,7 @@ using System.Net.Sockets;
 using Microsoft.Extensions.Options;
 using NSubstitute;
 using Secs4Net;
-using SecsGemLab.Handshake;
+using SecsGemLab.Hsms.Handshake;
 using static Secs4Net.Item;
 
 namespace SecsGemLab.Tests;

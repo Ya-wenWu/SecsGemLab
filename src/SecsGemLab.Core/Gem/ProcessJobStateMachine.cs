@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>Process job states of SEMI E40.</summary>
 internal enum ProcessJobState

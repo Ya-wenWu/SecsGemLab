@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>An alarm definition. Category uses the low 7 bits of ALCD.</summary>
 internal sealed record AlarmDefinition(uint Id, string Text, byte Category);

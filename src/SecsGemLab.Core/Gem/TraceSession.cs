@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>One sample of a trace: SMPLN, STIME and the variable values.</summary>
 internal sealed record TraceSample(uint TraceId, uint SampleNumber, DateTimeOffset Time, IReadOnlyList<double> Values);

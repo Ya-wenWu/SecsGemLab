@@ -1,6 +1,6 @@
 using Secs4Net;
 
-namespace SecsGemLab.Handshake;
+namespace SecsGemLab.Hsms.Handshake;
 
 /// <summary>
 /// Host side (HSMS active) of the S1F13/S1F14 handshake.

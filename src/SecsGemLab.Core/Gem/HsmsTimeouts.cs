@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>
 /// HSMS timer parameters (SEMI E37). Defaults follow the values commonly used by equipment.

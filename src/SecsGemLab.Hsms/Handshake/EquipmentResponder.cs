@@ -1,6 +1,6 @@
 using Secs4Net;
 
-namespace SecsGemLab.Handshake;
+namespace SecsGemLab.Hsms.Handshake;
 
 /// <summary>
 /// Equipment side (HSMS passive): answers S1F13 with S1F14 and counts anything else it does not handle.

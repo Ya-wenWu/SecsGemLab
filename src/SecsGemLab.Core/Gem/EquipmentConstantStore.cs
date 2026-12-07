@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>EAC values of S2F16.</summary>
 internal enum EquipmentConstantAck : byte

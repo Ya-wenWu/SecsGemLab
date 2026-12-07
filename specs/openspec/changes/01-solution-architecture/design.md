@@ -22,7 +22,7 @@ tests/
 ## Decisions
 - **D1 Browser cannot do TCP.** Blazor WASM runs in the browser sandbox; HSMS is raw TCP. All SECS traffic therefore lives in `Server`.
 - **D2 Move, do not rewrite.** Namespaces change from `SecsGemLab.Gem`/`SecsGemLab.Handshake` to `SecsGemLab.Core.*`/`SecsGemLab.Hsms.*`; `InternalsVisibleTo` keeps tests working.
-- **D3 Analyzer posture unchanged.** Same `Directory.Build.props`; library types consumed across assemblies are `public` (CA1515 only applies to executables).
+- **D3 Analyzer posture unchanged.** Same `Directory.Build.props`. Existing types stay `internal` and are shared with sibling assemblies through `InternalsVisibleTo`; types become `public` only when a later change defines a real cross-assembly API (for example `IHostDriver`). This avoids a large public-API analyzer surface (CA1002, CA1062, ...) in a pure restructure.
 - **D4 GitHub Pages stays as demo mode.** The WASM app runs with a `DemoBackend` implementing the same client interface (today's fake), so Pages works without a server.
 
 ## Alternatives considered

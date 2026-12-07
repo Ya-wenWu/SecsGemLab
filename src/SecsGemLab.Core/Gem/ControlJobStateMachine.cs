@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>Control job states of SEMI E94.</summary>
 internal enum ControlJobState

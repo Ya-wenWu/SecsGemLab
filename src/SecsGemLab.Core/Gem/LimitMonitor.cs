@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>Where a monitored value lies relative to one limit's dead band.</summary>
 internal enum LimitZone

@@ -1,7 +1,7 @@
 using Secs4Net;
 using static Secs4Net.Item;
 
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Hsms.Messages;
 
 /// <summary>Functions of Stream 9 whose body is the 10-byte header of the rejected message.</summary>
 internal enum SystemErrorFunction : byte

@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>DRACK values of S2F34.</summary>
 internal enum DefineReportAck : byte

@@ -1,4 +1,4 @@
-namespace SecsGemLab.Algorithms;
+namespace SecsGemLab.Core.Algorithms;
 
 /// <summary>
 /// Schedules keyed values by deadline. Re-scheduling a key replaces its active entry;

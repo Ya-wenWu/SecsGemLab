@@ -1,4 +1,4 @@
-using SecsGemLab.Algorithms;
+using SecsGemLab.Core.Algorithms;
 
 namespace SecsGemLab.Tests;
 

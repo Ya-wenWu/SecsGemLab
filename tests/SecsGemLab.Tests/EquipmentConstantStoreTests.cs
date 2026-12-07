@@ -1,4 +1,4 @@
-using SecsGemLab.Gem;
+using SecsGemLab.Core.Gem;
 
 namespace SecsGemLab.Tests;
 
