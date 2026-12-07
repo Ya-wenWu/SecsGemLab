@@ -69,11 +69,18 @@ The UI is a local simulation and should be treated as a visualization prototype.
 ```text
 SecsGemLab/
 ├── src/
-│   ├── SecsGemLab.Console/      # .NET console protocol experiments
-│   └── SecsGemLab.Web/          # Blazor WebAssembly UI prototype
+│   ├── SecsGemLab.Core/         # Domain logic, no I/O (GEM state machines, algorithms)
+│   ├── SecsGemLab.Hsms/         # Secs4Net integration (handshake, S9 messages)
+│   ├── SecsGemLab.Simulator/    # Equipment simulator (planned, OpenSpec change 04)
+│   ├── SecsGemLab.Contracts/    # DTOs shared by server and UI (planned)
+│   ├── SecsGemLab.Server/       # ASP.NET Core 8 host: API + SignalR (placeholder, change 06)
+│   ├── SecsGemLab.Web/          # Blazor WebAssembly UI
+│   └── SecsGemLab.Console/      # Thin CLI runner
 ├── tests/
-│   └── SecsGemLab.Tests/        # xUnit tests
+│   ├── SecsGemLab.Tests/            # xUnit unit tests
+│   └── SecsGemLab.IntegrationTests/ # End-to-end tests (grows with change 08)
 ├── specs/
+│   ├── openspec/                # Approved OpenSpec changes 01-08 (.NET host, simulator, UI)
 │   ├── first-test/
 │   └── secsgem-roadmap/         # Requirements, design, implementation tasks
 ├── .github/workflows/           # CI, CodeQL, Pages, release, AI review
