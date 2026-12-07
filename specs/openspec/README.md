@@ -12,6 +12,8 @@ Specify how SecsGemLab will deliver, on .NET 8+:
 4. A **.NET-ecosystem UI (Blazor)** to operate and observe the above.
 5. A **simulation and verification** strategy that runs in CI.
 
+**Real connection first:** the host driver is a real HSMS TCP client running inside the .NET backend. Everything is verified over real TCP; only the target address differs (our simulator on loopback, the vendor simulator, or real equipment).
+
 The reference scenario comes from the supplied document *SECS/GEM Integration Tutorial 12.0.2* (Critical Manufacturing, Nov 2026), summarised in [project.md](project.md#reference-scenario).
 
 ## Layout (OpenSpec convention)
@@ -68,7 +70,7 @@ Please reply per item (or "approve all"):
 | Q4 | Persistence for definitions | **JSON files on disk** (SQLite deferred) | Simple, reviewable in Git, enough for a lab. |
 | Q5 | Mapping outcome for unknown status values | **Reject and raise a warning**, no state change | Safer than the tutorial's apparent default; configurable per mapping. |
 | Q6 | Existing Console project | **Keep as a thin CLI runner**; move reusable code into libraries | Avoids duplicating code; tests keep working via moved namespaces. |
-| Q7 | Compatibility with the vendor Generic Equipment Simulator | **Manual check only** (Windows .exe, not in CI) | Our own simulator is the CI target. |
+| Q7 | Verification target | **Real HSMS/TCP connection is the primary acceptance**: the host driver connects to the tutorial's equipment settings (passive, 127.0.0.1:5000, SVID 2011, CEID 1000, RPTID 2) using the same real protocol flow. Our simulator is a real HSMS endpoint (loopback TCP, not mocked data) used where no physical equipment or vendor tool is reachable (CI, this sandbox). The vendor's Windows Generic Equipment Simulator and real tools are verified by the owner on a machine that can reach them. | Same code path for all targets; only the address changes. |
 
 ## Existing gaps this work will touch (found while reading the code)
 
