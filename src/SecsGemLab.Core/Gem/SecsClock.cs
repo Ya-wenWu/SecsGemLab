@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>TIME formats of S2F18 and S2F31.</summary>
 internal enum ClockFormat

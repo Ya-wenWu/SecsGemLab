@@ -1,4 +1,4 @@
-using SecsGemLab.Handshake;
+using SecsGemLab.Hsms.Handshake;
 
 namespace SecsGemLab.Tests;
 

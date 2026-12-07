@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>Communication states of SEMI E30 (NOT COMMUNICATING is split into its two substates).</summary>
 internal enum CommunicationState

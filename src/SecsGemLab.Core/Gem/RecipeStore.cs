@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>PPGNT values of S7F2.</summary>
 internal enum ProcessProgramGrant : byte

@@ -1,4 +1,4 @@
-namespace SecsGemLab.Handshake;
+namespace SecsGemLab.Hsms.Handshake;
 
 /// <summary>
 /// Equipment model name (MDLN) and software revision (SOFTREV) exchanged in S1F14.

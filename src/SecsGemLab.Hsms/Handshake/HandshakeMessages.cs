@@ -1,7 +1,7 @@
 using Secs4Net;
 using static Secs4Net.Item;
 
-namespace SecsGemLab.Handshake;
+namespace SecsGemLab.Hsms.Handshake;
 
 /// <summary>
 /// Builds and parses the S1F13 (Establish Communications Request) and

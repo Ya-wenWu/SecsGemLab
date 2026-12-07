@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>
 /// Spool of SEMI E30: while communication is down the equipment keeps outgoing primary messages

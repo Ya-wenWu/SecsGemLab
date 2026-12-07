@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace SecsGemLab.Handshake;
+namespace SecsGemLab.Hsms.Handshake;
 
 /// <summary>
 /// Raised when the S1F13/S1F14 exchange fails or the reply is malformed.

@@ -1,6 +1,6 @@
 # OpenSpec: .NET SECS/GEM Host, Simulator and UI
 
-**Status: PROPOSED. Awaiting approval. No source code will be changed until the owner approves these documents.**
+**Status: APPROVED by the owner on 2026-12-07 (all items). Implementation proceeds one change at a time; change 01 is in progress.**
 
 ## Purpose
 
@@ -49,14 +49,14 @@ Implementation proceeds **one change at a time**: implement, verify in CI, repor
 
 Please reply per item (or "approve all"):
 
-- [ ] 01 architecture and project layout
-- [ ] 02 driver definition model and JSON format
-- [ ] 03 host driver behaviour and message sequence
-- [ ] 04 simulator behaviour
-- [ ] 05 E10 mapping rules
-- [ ] 06 backend API and realtime channel
-- [ ] 07 UI scope and component library
-- [ ] 08 verification strategy
+- [x] 01 architecture and project layout
+- [x] 02 driver definition model and JSON format
+- [x] 03 host driver behaviour and message sequence
+- [x] 04 simulator behaviour
+- [x] 05 E10 mapping rules
+- [x] 06 backend API and realtime channel
+- [x] 07 UI scope and component library
+- [x] 08 verification strategy
 
 ## Open questions (my recommendation first)
 

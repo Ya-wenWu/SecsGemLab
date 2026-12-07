@@ -1,5 +1,5 @@
 using Secs4Net;
-using SecsGemLab.Gem;
+using SecsGemLab.Hsms.Messages;
 
 namespace SecsGemLab.Tests;
 

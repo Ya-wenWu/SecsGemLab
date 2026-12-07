@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -8,8 +8,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Secs4Net" Version="3.0.1" />
-    <InternalsVisibleTo Include="SecsGemLab.Tests" />
+    <ProjectReference Include="..\SecsGemLab.Core\SecsGemLab.Core.csproj" />
+    <ProjectReference Include="..\SecsGemLab.Hsms\SecsGemLab.Hsms.csproj" />
+    <ProjectReference Include="..\SecsGemLab.Simulator\SecsGemLab.Simulator.csproj" />
   </ItemGroup>
 
 </Project>

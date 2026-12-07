@@ -1,4 +1,4 @@
-namespace SecsGemLab.Gem;
+namespace SecsGemLab.Core.Gem;
 
 /// <summary>Carrier ID status of SEMI E87.</summary>
 internal enum CarrierIdStatus
