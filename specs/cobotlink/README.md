@@ -27,22 +27,25 @@ Code will later live under `CobotLink/` in this repository (owner's choice: a su
 | 03 | [ethernet-slave-client](changes/03-ethernet-slave-client/proposal.md) | `ethernet-slave-client` |
 | 04 | [robot-simulator](changes/04-robot-simulator/proposal.md) | `robot-simulator` |
 | 05 | [server-and-blazor-ui](changes/05-server-and-blazor-ui/proposal.md) | `operator-ui` |
-| 06 | [ros2-bridge-optional](changes/06-ros2-bridge-optional/proposal.md) | `ros2-bridge` |
+| 06 | [ros2-bridge-optional](changes/06-ros2-bridge-optional/proposal.md) (self-written rosbridge client) | `ros2-bridge` |
 | 07 | [verification-and-clean-room](changes/07-verification-and-clean-room/proposal.md) | `verification` |
 
 ## Approval checklist
 - [ ] 01 packet codec  - [ ] 02 listen node client  - [ ] 03 ethernet slave client  - [ ] 04 simulator
-- [ ] 05 server and Blazor UI  - [ ] 06 ROS 2 bridge (decision only)  - [ ] 07 verification
+- [ ] 05 server and Blazor UI  - [ ] 06 ROS 2 bridge (decided: self-written rosbridge client)  - [ ] 07 verification
 
 ## Open questions (recommendation first)
 | # | Question | Recommendation |
 |---|----------|---------------|
 | Q1 | ROS 2 | **Do not depend on ROS in the core.** Core is pure .NET over TCP. ROS 2 is an optional adapter (change 06), decided later. |
-| Q2 | ROS 2 adapter technology, if wanted | **rosbridge over WebSocket** first (no native dependencies, works from Windows); .NET ROS 2 bindings (for example Rcl.NET) only if you need native DDS. Binding status must be re-checked before choosing. |
+| Q2 | ROS 2 adapter technology | **Decided by the owner: write our own rosbridge client in .NET** (WebSocket + JSON, no ROS libraries). Native DDS and third-party bindings are out of scope. |
 | Q3 | Verification without a robot | **Simulator speaks the same TCP protocol** (change 04); real robot tests are run by the owner on their network. |
 | Q4 | UI | **Blazor + ASP.NET Core 8 server**, same pattern as SecsGemLab (browser cannot open TCP). |
 | Q5 | Safety | Motion commands are disabled by default and need an explicit enable; see change 02. |
 | Q6 | Location | `CobotLink/` sub-directory of this repository for now. |
+
+## Teaching use
+The project is for teaching. Each change ships with a short walkthrough under `CobotLink/docs/`; code comments explain *why* (protocol reasons), not line-by-line narration.
 
 ## Facts verified (from the official manual, restated)
 - Listen Node (script execution) TCP port **5890**; Ethernet Slave (data table) TCP port **5891**.
