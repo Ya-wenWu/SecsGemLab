@@ -1,8 +1,9 @@
-# Change 06: ros2-bridge-optional
+# Change 06: ROS 2 bridge via a self-written rosbridge client
 
 ## Why
-The original project is a ROS 2 driver. ROS 2 users may still want robot data on ROS topics, but a hard ROS dependency would make the core hard to build and run on Windows.
+ROS 2 users may want robot data on ROS topics. A hard ROS dependency would make the core hard to build and run on Windows, and writing native DDS is out of proportion to the goal. The owner chose to write the integration ourselves in .NET (decision A).
 
 ## What changes
-- Decision change: define an optional adapter that publishes CobotLink state to ROS 2 and accepts commands, without making ROS a dependency of the core.
-- **No implementation until the owner picks an option.**
+- A separate project `CobotLink.RosBridge`: a small rosbridge client written from scratch on `ClientWebSocket` and `System.Text.Json`. No ROS packages and no third-party ROS libraries.
+- It publishes robot state and accepts commands through a `rosbridge_server` process running on the ROS side.
+- Core projects stay free of ROS.
