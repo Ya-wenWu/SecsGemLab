@@ -3,7 +3,7 @@
 ## Model (Core)
 - `VariableDefinition { Id (uint), Name, Description, Kind (Status|Data|Constant), Format (U1,U2,U4,I4,F8,A,Bool,...), Readable, Writable }`
 - `EventDefinition { Id (uint), Name, Description, Enabled, IsAlarm, Reports: ReportDefinition[] }`
-- `ReportDefinition { Id (uint), VariableIds: uint[] }` - order is significant and preserved
+- `ReportSpec { Id (uint), VariableIds: uint[] }` (named `ReportSpec` because `Gem.ReportDefinition` already exists for S2F33) - order is significant and preserved
 - `CommunicationSettings { Mode (Active|Passive), Address, Port, DeviceId, LinkTestIntervalSeconds, Timeouts T3/T5/T6/T7/T8 }`
 - `DriverDefinition { Name, Version, Communication, Variables, Events }`
 

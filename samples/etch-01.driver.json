@@ -1,0 +1,33 @@
+{
+  "name": "Etch-01",
+  "version": "1.0.0",
+  "communication": {
+    "mode": "Active",
+    "address": "127.0.0.1",
+    "port": 5000,
+    "deviceId": 0,
+    "linkTestIntervalSeconds": 60
+  },
+  "variables": [
+    {
+      "id": 2011,
+      "name": "Status",
+      "description": "Current process status (1 to 6)",
+      "kind": "Status",
+      "format": "U1",
+      "readable": true,
+      "writable": false
+    }
+  ],
+  "events": [
+    {
+      "id": 1000,
+      "name": "StatusChanged",
+      "enabled": true,
+      "isAlarm": false,
+      "reports": [
+        { "id": 2, "variableIds": [2011] }
+      ]
+    }
+  ]
+}
