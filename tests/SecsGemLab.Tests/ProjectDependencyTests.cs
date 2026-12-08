@@ -7,8 +7,6 @@ namespace SecsGemLab.Tests;
 /// </summary>
 public sealed class ProjectDependencyTests
 {
-    private static readonly string RepositoryRoot = FindRepositoryRoot();
-
     [Fact]
     public void Core_HasNoIoOrFrameworkDependencies()
     {
@@ -45,7 +43,7 @@ public sealed class ProjectDependencyTests
     [InlineData("src/SecsGemLab.Console/SecsGemLab.Console.csproj")]
     public void Project_TargetsNet8(string relativePath)
     {
-        var target = XDocument.Load(Path.Combine(RepositoryRoot, relativePath))
+        var target = XDocument.Load(RepositoryRoot.Combine(relativePath))
             .Descendants("TargetFramework")
             .Single()
             .Value;
@@ -55,24 +53,12 @@ public sealed class ProjectDependencyTests
 
     private static List<string> ReferencesOf(string relativePath)
     {
-        var document = XDocument.Load(Path.Combine(RepositoryRoot, relativePath));
+        var document = XDocument.Load(RepositoryRoot.Combine(relativePath));
 
         return document
             .Descendants()
             .Where(e => e.Name.LocalName is "PackageReference" or "ProjectReference")
             .Select(e => (string?)e.Attribute("Include") ?? string.Empty)
             .ToList();
-    }
-
-    private static string FindRepositoryRoot()
-    {
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "SecsGemLab.sln")))
-        {
-            directory = directory.Parent;
-        }
-
-        return directory?.FullName
-            ?? throw new InvalidOperationException("SecsGemLab.sln not found above the test output directory.");
     }
 }
