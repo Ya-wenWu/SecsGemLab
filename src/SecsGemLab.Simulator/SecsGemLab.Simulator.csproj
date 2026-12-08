@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Secs4Net" Version="3.1.0" />
     <InternalsVisibleTo Include="SecsGemLab.Tests" />
     <InternalsVisibleTo Include="SecsGemLab.Server" />
     <InternalsVisibleTo Include="SecsGemLab.IntegrationTests" />
