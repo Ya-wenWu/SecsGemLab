@@ -107,20 +107,21 @@ internal static class Cli
     private static Dictionary<string, string?>? Parse(string[] args)
     {
         var result = new Dictionary<string, string?>();
-        for (var i = 0; i < args.Length; i++)
+        var pending = new Queue<string>(args);
+        while (pending.TryDequeue(out var name))
         {
-            if (!args[i].StartsWith("--", StringComparison.Ordinal))
+            if (!name.StartsWith("--", StringComparison.Ordinal))
             {
                 return null;
             }
 
-            if (args[i] == "--allow-non-loopback")
+            if (name == "--allow-non-loopback")
             {
-                result[args[i]] = null;
+                result[name] = null;
             }
-            else if (i + 1 < args.Length)
+            else if (pending.TryDequeue(out var value))
             {
-                result[args[i]] = args[++i];
+                result[name] = value;
             }
             else
             {

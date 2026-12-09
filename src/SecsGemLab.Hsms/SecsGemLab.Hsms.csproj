@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="SecsGemLab.Tests" />
+    <InternalsVisibleTo Include="SecsGemLab.Console" />
     <InternalsVisibleTo Include="SecsGemLab.Simulator" />
     <InternalsVisibleTo Include="SecsGemLab.Server" />
     <InternalsVisibleTo Include="SecsGemLab.IntegrationTests" />

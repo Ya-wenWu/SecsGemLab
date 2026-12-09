@@ -33,7 +33,7 @@ public class EquipmentSimulatorTests
 
     private sealed class Rig : IAsyncDisposable
     {
-        private Rig(InMemoryLink host, InMemoryLink equipment, EquipmentSimulator simulator)
+        public Rig(InMemoryLink host, InMemoryLink equipment, EquipmentSimulator simulator)
         {
             Host = host;
             Equipment = equipment;
