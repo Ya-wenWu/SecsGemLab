@@ -214,6 +214,31 @@ public class HostDriverTests
     }
 
     [Fact]
+    public async Task ThrowingSubscriber_DoesNotStopTheDriver()
+    {
+        var (hostLink, equipmentLink) = InMemoryLink.CreatePair();
+        using var cts = new CancellationTokenSource(Budget);
+        var equipmentTask = new FakeEquipment(equipmentLink).RunAsync(cts.Token);
+
+        await using var driver = new HostDriver(hostLink, Definition());
+        driver.EventReceived += (_, _) => throw new InvalidOperationException("boom");
+        await driver.StartAsync();
+        await WaitForAsync(() => driver.State == DriverState.Running);
+
+        var ack = await equipmentLink.SendAsync(
+            GemMessages.EventReport(1, 1000, [new ReportData(2, [SecsNode.U1(3), SecsNode.Ascii("R1")])]),
+            cts.Token);
+
+        Assert.NotNull(ack);
+        Assert.Equal(0, GemMessages.ParseEventReportResponse(ack));
+        Assert.Equal(1, driver.SubscriberFailures);
+        Assert.Equal(DriverState.Running, driver.State);
+
+        await cts.CancelAsync();
+        await IgnoreCancel(equipmentTask);
+    }
+
+    [Fact]
     public async Task Stop_ReturnsStopped()
     {
         var (hostLink, _) = InMemoryLink.CreatePair();
