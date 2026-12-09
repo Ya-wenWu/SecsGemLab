@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="SecsGemLab.Tests" />
+    <InternalsVisibleTo Include="SecsGemLab.Console" />
     <InternalsVisibleTo Include="SecsGemLab.Hsms" />
     <InternalsVisibleTo Include="SecsGemLab.Simulator" />
     <InternalsVisibleTo Include="SecsGemLab.Server" />

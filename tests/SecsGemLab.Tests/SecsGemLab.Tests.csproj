@@ -27,6 +27,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\SecsGemLab.Core\SecsGemLab.Core.csproj" />
     <ProjectReference Include="..\..\src\SecsGemLab.Hsms\SecsGemLab.Hsms.csproj" />
+    <ProjectReference Include="..\..\src\SecsGemLab.Simulator\SecsGemLab.Simulator.csproj" />
     <ProjectReference Include="..\..\src\SecsGemLab.Contracts\SecsGemLab.Contracts.csproj" />
   </ItemGroup>
 
