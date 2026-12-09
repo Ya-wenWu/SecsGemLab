@@ -31,6 +31,7 @@ internal sealed class HostDriver : IAsyncDisposable
 
     private Task? _runTask;
     private long _dataId;
+    private long _subscriberFailures;
     private volatile DriverState _state = DriverState.Stopped;
 
     public HostDriver(
@@ -69,6 +70,9 @@ internal sealed class HostDriver : IAsyncDisposable
     public event EventHandler<DriverWarningEventArgs>? Warning;
 
     public DriverState State => _state;
+
+    /// <summary>How many times an event handler threw. The driver keeps running regardless.</summary>
+    public long SubscriberFailures => Interlocked.Read(ref _subscriberFailures);
 
     /// <summary>Starts the connection loop in the background and returns at once.</summary>
     public Task StartAsync()
@@ -448,7 +452,8 @@ internal sealed class HostDriver : IAsyncDisposable
         }
         catch (Exception)
         {
-            // Subscribers are not trusted to behave.
+            // Subscribers are not trusted to behave; the count lets tests and diagnostics notice it.
+            _ = Interlocked.Increment(ref _subscriberFailures);
         }
     }
 }

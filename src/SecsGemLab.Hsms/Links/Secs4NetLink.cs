@@ -116,7 +116,7 @@ internal sealed class Secs4NetLink : ISecsLink
         {
         }
 
-        public void Error(string msg, SecsMessage message, Exception ex)
+        public void Error(string msg, SecsMessage? message, Exception? ex)
         {
         }
     }
