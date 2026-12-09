@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\SecsGemLab.Core\SecsGemLab.Core.csproj" />
     <ProjectReference Include="..\SecsGemLab.Hsms\SecsGemLab.Hsms.csproj" />
+    <ProjectReference Include="..\SecsGemLab.Hsms\SecsGemLab.Hsms.csproj" />
   </ItemGroup>
 
   <ItemGroup>
