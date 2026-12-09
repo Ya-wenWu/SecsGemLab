@@ -9,8 +9,8 @@ public class DriverDefinitionTests
         Name = "Test",
         Variables =
         [
-            new VariableDefinition { Id = 1, Name = "A", Kind = VariableKind.Status, Format = SecsFormat.U1, Writable = false },
-            new VariableDefinition { Id = 2, Name = "B", Kind = VariableKind.Data, Format = SecsFormat.F8 },
+            new VariableDefinition { Id = 1, Name = "A", Kind = VariableKind.Status, Format = ValueFormat.U1, Writable = false },
+            new VariableDefinition { Id = 2, Name = "B", Kind = VariableKind.Data, Format = ValueFormat.F8 },
         ],
         Events =
         [
@@ -40,7 +40,7 @@ public class DriverDefinitionTests
         Assert.Equal(2011u, variable.Id);
         Assert.Equal("Status", variable.Name);
         Assert.Equal(VariableKind.Status, variable.Kind);
-        Assert.Equal(SecsFormat.U1, variable.Format);
+        Assert.Equal(ValueFormat.U1, variable.Format);
         Assert.False(variable.Writable);
 
         var evt = Assert.Single(definition.Events);
@@ -60,7 +60,7 @@ public class DriverDefinitionTests
     {
         var definition = Valid() with
         {
-            Variables = [.. Enumerable.Range(1, 9).Select(i => new VariableDefinition { Id = (uint)i, Name = $"V{i}", Kind = VariableKind.Data, Format = SecsFormat.U1 })],
+            Variables = [.. Enumerable.Range(1, 9).Select(i => new VariableDefinition { Id = (uint)i, Name = $"V{i}", Kind = VariableKind.Data, Format = ValueFormat.U1 })],
             Events = [new EventDefinition { Id = 1, Name = "E", Reports = [new ReportSpec { Id = 1, VariableIds = [5, 3, 9] }] }],
         };
 
@@ -94,8 +94,8 @@ public class DriverDefinitionTests
         {
             Variables =
             [
-                new VariableDefinition { Id = 2011, Name = "A", Format = SecsFormat.U1 },
-                new VariableDefinition { Id = 2011, Name = "B", Format = SecsFormat.U1 },
+                new VariableDefinition { Id = 2011, Name = "A", Format = ValueFormat.U1 },
+                new VariableDefinition { Id = 2011, Name = "B", Format = ValueFormat.U1 },
             ],
             Events = [],
         };
@@ -139,7 +139,7 @@ public class DriverDefinitionTests
     {
         var definition = Valid() with
         {
-            Variables = [new VariableDefinition { Id = 1, Name = "S", Kind = VariableKind.Status, Format = SecsFormat.U1, Writable = true }],
+            Variables = [new VariableDefinition { Id = 1, Name = "S", Kind = VariableKind.Status, Format = ValueFormat.U1, Writable = true }],
             Events = [],
         };
 
