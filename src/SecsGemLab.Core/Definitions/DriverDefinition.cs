@@ -8,7 +8,7 @@ internal enum VariableKind
 }
 
 /// <summary>SECS-II item formats a variable may use.</summary>
-internal enum SecsFormat
+internal enum ValueFormat
 {
     A,
     B,
@@ -42,7 +42,7 @@ internal sealed record VariableDefinition
 
     public VariableKind Kind { get; init; }
 
-    public SecsFormat Format { get; init; }
+    public ValueFormat Format { get; init; }
 
     public bool Readable { get; init; } = true;
 
