@@ -90,34 +90,42 @@ internal sealed class Secs4NetLink : ISecsLink
     {
         public void MessageIn(SecsMessage msg, int id)
         {
+            // Intentionally silent: the driver traces messages itself.
         }
 
         public void MessageOut(SecsMessage msg, int id)
         {
+            // Intentionally silent: the driver traces messages itself.
         }
 
         public void Debug(string msg)
         {
+            // Intentionally silent: the driver traces messages itself.
         }
 
         public void Info(string msg)
         {
+            // Intentionally silent: the driver traces messages itself.
         }
 
         public void Warning(string msg)
         {
+            // Intentionally silent: the driver traces messages itself.
         }
 
         public void Error(string msg)
         {
+            // Intentionally silent: the driver traces messages itself.
         }
 
         public void Error(string msg, Exception ex)
         {
+            // Intentionally silent: the driver traces messages itself.
         }
 
         public void Error(string msg, SecsMessage? message, Exception? ex)
         {
+            // Intentionally silent: the driver traces messages itself.
         }
     }
 }
