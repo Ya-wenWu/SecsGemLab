@@ -8,6 +8,10 @@ namespace SecsGemLab.Core.Secs;
 /// A SECS-II data item without any transport dependency: a list, or a typed value array.
 /// Everything above the HSMS layer builds and reads messages through this type.
 /// </summary>
+[System.Diagnostics.CodeAnalysis.SuppressMessage(
+    "Major Code Smell",
+    "S3453:Classes should not have only private constructors",
+    Justification = "Instances are created through the validating factory methods.")]
 internal sealed class SecsNode : IEquatable<SecsNode>
 {
     private static readonly IReadOnlyList<SecsNode> NoChildren = [];
