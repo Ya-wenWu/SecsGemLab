@@ -221,7 +221,7 @@ public class E10StateControllerTests
 
     private sealed class ThrowingSink : IStateSink
     {
-        public void OnStateChanged(StateChange change) => throw new InvalidOperationException("boom");
+        public void OnStateChanged(StateChange change) => throw new InvalidOperationException($"boom {change.Current}");
     }
 }
 

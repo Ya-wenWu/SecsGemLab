@@ -57,7 +57,8 @@ internal static class E10MappingLoader
         }
 
         var map = new Dictionary<long, E10State>();
-        foreach (var (key, state) in file.Map)
+        var entries = file.Map ?? [];
+        foreach (var (key, state) in entries)
         {
             if (!long.TryParse(key, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value))
             {
@@ -69,7 +70,7 @@ internal static class E10MappingLoader
             }
         }
 
-        if (file.Map.Count == 0)
+        if (entries.Count == 0)
         {
             issues.Add(new ValidationIssue("map", "EMPTY_MAP", "The map needs at least one entry."));
         }
@@ -105,14 +106,5 @@ internal static class E10MappingLoader
     private static E10MappingLoadResult Fail(string path, string code, string message) =>
         new(null, [new ValidationIssue(path, code, message)]);
 
-    private sealed class FileShape
-    {
-        public uint Event { get; init; }
-
-        public uint Variable { get; init; }
-
-        public Dictionary<string, E10State> Map { get; init; } = [];
-
-        public string? OnUnknown { get; init; }
-    }
+    private sealed record FileShape(uint Event, uint Variable, Dictionary<string, E10State>? Map, string? OnUnknown);
 }
