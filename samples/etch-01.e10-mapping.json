@@ -1,0 +1,13 @@
+{
+  "event": 1000,
+  "variable": 2011,
+  "map": {
+    "1": "Nonscheduled",
+    "2": "UnscheduledDown",
+    "3": "ScheduledDown",
+    "4": "Engineering",
+    "5": "Standby",
+    "6": "Productive"
+  },
+  "onUnknown": "Reject"
+}
