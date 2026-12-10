@@ -5,7 +5,8 @@
 - Answers: `S1F13` -> `S1F14` (COMMACK 0, MDLN/SOFTREV from the definition), `S1F17` -> `S1F18` (ONLACK 0, or 2 if already on-line), `S2F33` -> `S2F34`, `S2F35` -> `S2F36`, `S2F37` -> `S2F38`.
 - Keeps a real report/event registry (reuses `ReportRegistry`): it only sends S6F11 for events that were **defined, linked and enabled** by the host, exactly like real equipment.
 - `SetStatus(value)` updates SVID 2011 and, if CEID 1000 is enabled, sends `S6F11` with the linked report values and waits for `S6F12`.
-- Unsupported primary messages get `S9F5` (unrecognized function) and `S1F0`/abort per SECS-II rules.
+- Unsupported primary messages with the W-bit get the abort reply `S{n}F0`. `S9F5` is not sent yet.
+- `CloseConnection` needs a way to close the link; only the in-memory link offers one, the TCP simulator does not support it.
 
 ## Control surface
 ```csharp
